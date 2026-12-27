@@ -24,11 +24,10 @@
 Paginanummers zijn die van de cursus (onderaan de pagina). ``oef.'' = in de cursus als oefening gelaten; de schets is dan van mij. Onderdelen met $\ast$ zijn in de cursus als aanvulling/toepassing gemarkeerd.
 
 \section{Groepen}
-\subsection*{1.1 Herhaling en aanvullingen}
+\subsection*{1.1 Herhaling en aanvullingen} %13
 \begin{bw}
 \Zelf{Vraag: $e_H=e_G$ voor een deelgroep $H$}{4}
 \Zelf{1.1.6 Deelgroepcriterium}{4}
-\Truc{oef.: associatief + rechtsneutraal $e$ + rechtsinversen $\Rightarrow$ groep}{4}{Neem $xy=e$ en $yz=e$. Dan $yx=yxe=yx\,yz=y(xy)z=yz=e$. Daarna $ex=(xy)x=x(yx)=x$.}
 \Zelf{1.1.11 Basiseigenschappen morfismen (kern, beeld, injectiviteit, inverse)}{6}
 \Zelf{1.1.12 Beeld en invers beeld van deelgroepen (oef.)}{6}
 \Zelf{1.1.13 Isomorfisme $\iff$ tweezijdige inverse morfisme (oef.)}{6}
@@ -39,90 +38,63 @@ Paginanummers zijn die van de cursus (onderaan de pagina). ``oef.'' = in de curs
 \Truc{1.1.23 Precies \'e\'en deelgroep van orde $m\mid n$}{8}{Neem $H$ van orde $m$, $H=\langle a^k\rangle$. Orde $m=n/\mathrm{ggd}(k,n)$ geeft $\frac nm=\mathrm{ggd}(k,n)\mid k$, dus $H\subset\langle a^{n/m}\rangle$; zelfde orde.}
 \Zelf{1.1.26--1.1.27 Nevenklassen, partitie}{9--10}
 \Zelf{1.1.28 Lagrange ($H\to xH$ is een bijectie)}{10}
-\Zelf{Opm.: $gH\mapsto Hg^{-1}$ is een bijectie}{10}
 \Zelf{1.1.29--1.1.30 Orde deelt $|G|$; priemorde $\Rightarrow$ cyclisch}{10}
-\Zelf{1.1.32 Voorbeelden directe som (Chinese reststelling)}{11}
-\Zelf{1.1.33(i) Groepen van orde 4 (oef.)}{11}
-\Leer{1.1.33(ii) Groepen van orde 6 zijn $\Z_6$ of $S_3$ (oef.)}{11}{Stel niet cyclisch: ordes $\in\{1,2,3\}$.
-(1) Niet alles orde 2, anders abels en $\{e,a,b,ab\}$ van orde $4\nmid 6$.
-(2) $a$ van orde 3, $b\notin\langle a\rangle$: $G=\langle a\rangle\cup b\langle a\rangle$, en $b^2\in\langle a\rangle$.
-(3) $b^3=e$ zou $b=(b^2)^2\in\langle a\rangle$ geven, dus $b$ heeft orde 2.
-(4) $ba\in\{ab,a^2b\}$; $ab$ geeft orde 6, dus $ba=a^2b$.}
 \end{bw}
 \zonder{niets wezenlijks.}
 
-\subsection*{1.2 Permutatiegroepen}
+\subsection*{1.2 Permutatiegroepen} %10
 \begin{bw}
 \Zelf{1.2.2--1.2.3 $\mathrm{Aut}(G)$, $GL(V)$, $|S_n|=n!$ (oef.)}{13}
 \Zelf{1.2.4 Cayley ($a\mapsto L_a$) en gevolg 1.2.5}{13--14}
 \Zelf{1.2.8 Disjuncte cykels commuteren (oef.)}{15}
 \Zelf{1.2.11 Disjuncte cykelschrijfwijze (bestaan en uniciteit via banen)}{16--17}
 \Zelf{1.2.13 Ruffini: orde = kgv van de lengtes (disjunct $\Rightarrow$ elke cykel$^k=I$)}{17}
-\Zelf{Aantal transposities in $S_n$}{18}
 \Truc{1.2.15 $S_n$ wordt voortgebracht door transposities}{18}{$(i_1\dots i_r)=(i_1i_r)\cdots(i_1i_3)(i_1i_2)$.}
 \Zelf{$\mathrm{sgn}(\sigma)=\prod_{i<j}\frac{i-j}{\sigma(i)-\sigma(j)}$}{19}
 \Truc{1.2.18 $\mathrm{sgn}(\tau\sigma)=-\mathrm{sgn}(\sigma)$}{20}{Een verwisseling van \emph{buren} in de beeldrij wijzigt het aantal inversies met $\pm1$. Een algemene transpositie is $2(j-i)-1$ (oneven) burenwissels.}
 \Zelf{1.2.20--1.2.21 Teken via transposities en cykeltype; $\mathrm{sgn}(\sigma^{-1})$}{21}
 \Zelf{1.2.22, 1.2.24 $A_n$ deelgroep, sgn morfisme}{21}
-\Zelf{$|A_n|=n!/2$ (bijectie $\sigma\mapsto\tau\sigma$)}{21}
-\Zelf{$A_4$ heeft geen deelgroep van orde 6, ``artisanaal'' (gebruik het bewijs van 1.4.14)}{21}
-\Truc{$\ast$ Schuifpuzzel: 14 en 15 omwisselen kan niet}{22}{Elke zet is een transpositie met het lege vak. Leeg vak terug op zijn plaats $\Rightarrow$ even aantal zetten (schaakbordkleur), maar $(14\,15)$ is oneven.}
 \end{bw}
 
-\subsection*{1.3 Conjugatie en klassenvergelijking}
+\subsection*{1.3 Conjugatie en klassenvergelijking} %8
 \begin{bw}
 \Zelf{1.3.2 $\sigma_a$ automorfisme, $a\mapsto\sigma_a$ morfisme (oef.)}{23}
-\Zelf{Geconjugeerden hebben dezelfde orde}{24}
 \Zelf{1.3.6 Conjugatieklassen vormen een partitie (oef.)}{24}
 \Truc{1.3.7 Geconjugeerd in $S_n$ $\iff$ zelfde cykeltype}{25}{$\alpha(i_1\dots i_r)\alpha^{-1}=(\alpha(i_1)\dots\alpha(i_r))$. Omgekeerd: lees $\alpha$ af door de cykels onder elkaar te schrijven.}
 \Zelf{1.3.9 $C_G(x)$, $Z(G)$ deelgroepen}{26}
-\Zelf{$Z(D_n)$ voor even/oneven $n$; wanneer is $\mathrm{Cl}(x)$ een deelgroep?}{26}
 \Truc{1.3.10 $|G|=|C_G(x)|\cdot|\mathrm{Cl}(x)|$}{26--27}{Bijectie $G/C_G(x)\to\mathrm{Cl}(x): aC_G(x)\mapsto axa^{-1}$ (check goed gedefinieerd), dan Lagrange.}
 \Zelf{1.3.11--1.3.12 Klassenvergelijking}{27}
 \Truc{1.3.14 Een $p$-groep heeft niet-triviaal centrum}{27--28}{Klassenvergelijking mod $p$: alle niet-centrale klassen hebben grootte deelbaar door $p$.}
 \Truc{1.3.15 $|P|=p^2\Rightarrow P$ abels}{28}{Stel $|Z|=p$, neem $a\notin Z$: $C(a)\supsetneq Z$, dus $C(a)=P$, dus $a\in Z$. (Of: $P/Z$ cyclisch + 1.4.15.)}
-\Zelf{Groepen van orde 9 zijn $\Z_9$ of $\Z_3\oplus\Z_3$ (oef.; abels wegens 1.3.15)}{28}
-\Zelf{$\ast$ 1.3.19 Baan-stabilisator (kopie van 1.3.10)}{30}
 \end{bw}
 
-\subsection*{1.4 Normaaldelers en quoti\"entgroepen}
+\subsection*{1.4 Normaaldelers en quoti\"entgroepen} %6
 \begin{bw}
-\Zelf{1.4.1--1.4.2 Quoti\"ent bij abelse groepen, $\Z/n\Z\cong\Z_n$}{31}
 \Zelf{1.4.6 $G/N$ is een groep (goed gedefinieerd via $gN=Ng$)}{33}
-\Zelf{Omgekeerde: bewerking goed gedefinieerd $\Rightarrow N\nd G$ (bereken $(gN)(nN)(g^{-1}N)$)}{34}
 \Zelf{1.4.9 Criteria voor normaaldelers (voor (2): pas toe op $g^{-1}$)}{34--35}
 \Zelf{1.4.10 Centrum, index 2, unieke deelgroep van een orde}{35}
 \Zelf{1.4.11, 1.4.13 Kern is normaal; beelden en inverse beelden (oef.)}{35--36}
-\Truc{1.4.14 $A_4$ heeft geen deelgroep van orde 6}{36}{Index 2 $\Rightarrow$ normaal $\Rightarrow \sigma^2\in H$ voor alle $\sigma$; maar er zijn 9 kwadraten.}
 \Truc{1.4.15 $G/Z(G)$ cyclisch $\Rightarrow G$ abels}{36--37}{Schrijf $a=g^ix$, $b=g^jy$ met $x,y\in Z(G)$.}
 \Zelf{1.4.16 $|G|=pq$ niet abels $\Rightarrow Z(G)=1$}{37}
 \end{bw}
 
-\subsection*{1.5 Isomorfismestellingen en voortbrengers}
+\subsection*{1.5 Isomorfismestellingen en voortbrengers} %10
 \begin{bw}
 \Zelf{1.5.1, 1.5.3, 1.5.4 Eerste isomorfismestelling, $G/Z(G)\cong\mathrm{Inn}(G)$}{38--39}
-\Zelf{1.5.2, 1.5.5 Voorbeelden ($\mathrm{Inn}(D_6)\cong S_3$)}{38--39}
 \Zelf{1.5.6 Factorisatiestelling}{39--40}
 \Zelf{1.5.9 Beschrijving van $\mathrm{grp}\{X\}$}{40}
-\Truc{oef.: $(\Q,+)$ niet eindig voortgebracht; $\neq\mathrm{grp}\{1/p\}$}{41}{Eindig veel voortbrengers zitten in $\frac1N\Z$. De $1/p$ geven enkel kwadraatvrije noemers ($1/4$ ontbreekt).}
 \Truc{1.5.11 Voortbrengers van $S_n$}{41}{(a) $(ij)=(1i)(1j)(1i)$. (b) $(1\,i{+}1)=(1i)(i\,i{+}1)(1i)$, inductie. (c) $(k{+}1\,k{+}2)=c^k(12)c^{-k}$ met $c=(12\dots n)$.}
 \Truc{1.5.12 $A_n$ wordt voortgebracht door 3-cykels}{41}{$(ab)(ac)=(acb)$ en $(ab)(cd)=(ab)(ac)\,(ac)(cd)$.}
 \Truc{1.5.15 $AB$ deelgroep $\iff AB=BA$}{42}{$AB=(AB)^{-1}=B^{-1}A^{-1}=BA$; omgekeerd $ABAB=AABB=AB$.}
 \Zelf{1.5.16 $A$ of $B$ normaal $\Rightarrow AB=BA$}{43}
 \Truc{1.5.17 $|HK|=|H||K|/|H\cap K|$ (oef.)}{43}{De vezel van $(h,k)\mapsto hk$ is $\{(hd,d^{-1}k)\mid d\in H\cap K\}$.}
 \Zelf{1.5.18 Tweede isomorfismestelling ($H\to HN/N$)}{43}
-\Zelf{1.5.19--1.5.20 Toepassingen ($nm=\mathrm{kgv}\cdot\mathrm{ggd}$)}{44}
 \Zelf{1.5.21--1.5.22 Derde isomorfismestelling en correspondentie}{45--46}
 \end{bw}
 
-\subsection*{1.6 Enkelvoudige en oplosbare groepen}
+\subsection*{1.6 Enkelvoudige en oplosbare groepen} %5
 \begin{bw}
-\Zelf{``Waarom'': $G/G_1$ enkelvoudig als $G_1$ maximaal normaal (1.5.22)}{47}
 \Zelf{1.6.2 Enkelvoudige eindige abelse groepen zijn $\Z_p$}{47}
-\Truc{oef.: eindige $G$ oplosbaar $\iff$ alle compositiefactoren abels}{49}{$\Leftarrow$ triviaal. $\Rightarrow$: deelgroepen en quoti\"enten van oplosbare groepen zijn oplosbaar; enkelvoudig + oplosbaar geeft $G'\neq G$, dus $G'=1$.}
-\Zelf{oef.: $S_3,S_4$ oplosbaar ($S_4\supset A_4\supset V_4\supset 1$)}{49}
-\Truc{oef.: eindig oplosbaar $\Rightarrow$ keten met cyclische quoti\"enten (waar)}{49}{Verfijn elk abels quoti\"ent met de correspondentiestelling.}
-\Truc{oef.: Feit--Thompson $\iff$ enkelvoudige oneven groepen zijn cyclisch}{49}{$\Leftarrow$: inductie op $|G|$ via $N$ en $G/N$; extensie van oplosbaar door oplosbaar is oplosbaar.}
 \Truc{1.6.8 $G'\nd G$ en $G/N$ abels $\iff G'\subset N$}{50}{Normaal: $ghg^{-1}=(ghg^{-1}h^{-1})h$.}
 \Zelf{1.6.9 Universele eigenschap van $G/G'$}{50}
 \Truc{1.6.10 Oplosbaar $\iff G^{(k)}=1$}{50--51}{$\Rightarrow$: inductie $G^{(j)}\subset H_j$, want $H_j/H_{j+1}$ abels geeft $H_j'\subset H_{j+1}$.}
@@ -131,105 +103,72 @@ Paginanummers zijn die van de cursus (onderaan de pagina). ``oef.'' = in de curs
 \zonder{structuurstelling eindige abelse groepen (1.6.3), Jordan--H\"older, $A_n$ enkelvoudig, Feit--Thompson, stelling van Galois.}
 
 \section{Ringen}
-\subsection*{2.1 Basisbegrippen}
+\subsection*{2.1 Basisbegrippen} %5
 \begin{bw}
 \Zelf{2.1.4 Eenheden vormen een groep; 2.1.8 rekenregels; $0=1\Rightarrow$ nulring (oef.)}{58--59}
-\Truc{oef.: met 1 en beide distributiviteiten is $+$ automatisch commutatief}{59}{Werk $(1+1)(a+b)$ op twee manieren uit en schrap.}
-\Zelf{2.1.10 Schrappen in een domein}{60}
 \Truc{2.1.11 Eindig domein is een veld (gevolg 2.1.12)}{60}{$a^i=a^j$ met $i>j$, dus $a^{i-j}=1$. (Of: $x\mapsto ax$ injectief dus surjectief.)}
-\Zelf{2.1.13 Quaternionen vormen een lichaam (inverse $\bar q/(q\bar q)$)}{61}
 \Zelf{2.1.16, 2.1.20, 2.1.21, 2.1.24 Deelringcriterium en morfismen (oef.)}{62--64}
 \Zelf{2.1.23 $f(R)=0$ of $f(1)=1$ (schrap in $f(1)=f(1)^2$)}{64}
-\Zelf{Precies \'e\'en morfisme $\Z\to R$ met $f(1)=1$}{64}
-\Truc{$3+4k$ is geen som van twee kwadraten}{64}{Reduceer mod 4: kwadraten zijn 0 of 1.}
-\Zelf{Deelbaarheid door 9 en 11}{64}
 \Zelf{2.1.25 Breukenveld: constructie, goed gedefinieerd, inbedding (lang maar routine)}{65}
-\Zelf{Uniciteit en universele eigenschap breukenveld ($f'(a/b)=f(a)f(b)^{-1}$)}{66}
-\Zelf{2.1.27 Voorbeelden; breukenveld van $\Z[i]$ is $\Q(i)$}{66}
 \end{bw}
 
-\subsection*{2.2 Idealen en quoti\"entringen}
+\subsection*{2.2 Idealen en quoti\"entringen} %7
 \begin{bw}
 \Zelf{2.2.5 Idealencriterium; $1\in I\iff I=R$}{69}
-\Zelf{oef.: idealen van een lichaam en van $\Z$; $(2,X)$ in $\Z[X]$}{69--70}
 \Zelf{2.2.7--2.2.10, 2.2.12 Kern, beelden, $R/I$}{70--71}
-\Zelf{$\R[X]/(X)\cong\R$; ideaal in $M_2(\Z)$, quoti\"ent heeft 16 elementen}{72}
-\Truc{2.2.14 $\Z[i]/(2-i)\cong\Z_5$}{72--73}{Morfisme $a+bi\mapsto a+2b \bmod 5$. Kern: $a+bi=(a+2b)+b(i-2)$ en $5=(2-i)(2+i)$.}
 \Zelf{2.2.15--2.2.16 Factorisatie- en eerste isomorfismestelling}{72--73}
 \Zelf{2.2.17 Tweede isomorfismestelling: $S/(S\cap I)\cong(S+I)/I$ (oef.)}{73}
 \Zelf{2.2.18 Derde isomorfismestelling}{73}
-\Truc{2.2.21 $(X^2+1)$ maximaal in $\R[X]$}{74--75}{Rest $r=aX+b\in J$; $a^2+b^2=a^2(X^2+1)-(aX-b)(aX+b)\in J$. (Sneller: 2.4.10.)}
 \Truc{2.2.22 Maximaal $\Rightarrow$ priem}{75}{$x\notin J$: $J+(x)=R$, dus $1=j+rx$, dus $y=jy+rxy\in J$.}
 \Zelf{2.2.23 $R/I$ domein $\iff$ priem; veld $\iff$ maximaal (deels oef.)}{75}
-\Zelf{$12\Z$ in $6\Z$; $(X)$ priem, niet maximaal in $\Z[X]$; maximale idealen van $\Z$}{74--75}
-\Truc{$\ast$ 2.2.24 Elk echt ideaal zit in een maximaal ideaal}{76--77}{Zorn op echte idealen $\supset I$: de unie van een keten is een ideaal en bevat 1 niet.}
 \end{bw}
 
-\subsection*{2.3 Veeltermenringen}
+\subsection*{2.3 Veeltermenringen} %4
 \begin{bw}
 \Zelf{2.3.2--2.3.3, 2.3.6--2.3.7 $R[X]$, graden, domein}{78--80}
-\Zelf{$R[X]^\times=R^\times$ in een domein; $(1+2X)^2=1$ in $\Z_4[X]$; substitutiemorfisme}{80}
 \Zelf{2.3.10--2.3.11 Delingsalgoritme (inductie: $f-a_nX^{n-m}g$)}{81--82}
 \Zelf{2.3.12--2.3.14 Reststelling, aantal nulpunten}{82--83}
-\Zelf{$X^2+1$ heeft oneindig veel nulpunten in $\mathbb H$}{83}
 \Zelf{2.3.20 Graad 2 of 3: reducibel $\iff$ nulpunt (oef.)}{84}
-\Zelf{2.3.22 $R[X_1,\dots,X_n]\cong R[X_1,\dots,X_{n-1}][X_n]$}{85}
 \end{bw}
 \zonder{reductie mod $p$ (2.3.17) en Eisenstein (2.3.18).}
 
-\subsection*{2.4 HID en UFD}
+\subsection*{2.4 HID en UFD} %9
 \begin{bw}
 \Zelf{2.4.2--2.4.4 Geassocieerd, irreducibel (deels oef.)}{86--87}
-\Truc{Opm.: $3\pm3\sqrt{-5}$ hebben geen ggd}{87}{3 en $1+\sqrt{-5}$ zijn gemene delers; een ggd botst met de normen $N(a+b\sqrt{-5})=a^2+5b^2$.}
 \Zelf{2.4.8--2.4.9 $F[X]$ is HID (veelterm van minimale graad + delen)}{88}
-\Zelf{$\R[X]/(X^2+1)\cong\C$}{89}
 \Zelf{2.4.10--2.4.11 In HID: $(p)$ maximaal $\iff p$ irreducibel}{89}
-\Zelf{oef.: $X$ irreducibel, $(X)$ niet maximaal in $R[X,Y]$; $\Z[X]$, $K[X,Y]$ geen HID}{89--90}
-\Zelf{oef.: $\{a/b\mid b \text{ oneven}\}$ is HID (idealen $(2^m)$)}{90}
 \Zelf{2.4.14 B\'ezout (ideaal $(x_1,\dots,x_n)=(d)$)}{90}
-\Zelf{2.4.16 ggd, kgv en $dv\sim ab$ in een UFD}{91}
 \Leer{2.4.18 HID $\Rightarrow$ UFD}{93--94}{\emph{Bestaan:} een element zonder factorisatie geeft een strikt stijgende keten $(x_0)\subsetneq(x_1)\subsetneq\cdots$, in strijd met 2.4.19.
 \emph{Uniciteit:} irreducibel $\Rightarrow$ priem (2.4.20), dus $p_r\mid q_s$, geassocieerd, schrap, inductie.}
 \Truc{2.4.19 Ketens van idealen in een HID stabiliseren}{94}{$\bigcup I_n=(a)$ en $a$ zit al in een $I_k$.}
 \Truc{2.4.20 In HID: $p$ irreducibel, $p\mid ab\Rightarrow p\mid a$ of $p\mid b$}{95}{Als $p\nmid a$: $1=ua+vp$, vermenigvuldig met $b$.}
 \Zelf{2.4.21, 2.4.23 $F[X]$ UFD en gevolgen}{95}
 \Zelf{Eenheden van $\Z[i]$; in UFD: irreducibel $\Rightarrow$ priem (oef.); in domein: priem $\Rightarrow$ irreducibel}{96}
-\Leer{$\ast$ $p\equiv1\pmod 4$ is som van twee kwadraten}{96}{$\Z_p^\times$ cyclisch $\Rightarrow\exists m: m^2\equiv-1$. Dus $p\mid(m+i)(m-i)$ maar geen van beide factoren, dus $p$ niet priem, dus reducibel in $\Z[i]$: $p=\alpha\beta$. Normen: $p^2=N\alpha N\beta$, dus $N\alpha=p$.}
-\Truc{$\ast$ Sicherman-dobbelstenen zijn uniek}{97--98}{Dobbelsteen $=\sum X^{a_i}$. Factoriseer $(X+\dots+X^6)^2$ in $\Z[X]$: factoren $X,X{+}1,X^2{+}X{+}1,X^2{-}X{+}1$. Eis $f(1)=6$ en $f(0)=0$.}
 \end{bw}
 \zonder{$\Z[i]$ is HID (2.4.12), $R$ UFD $\Rightarrow R[X]$ UFD (2.4.22), $\Z[\sqrt{-5}]$ geen UFD, Fermat.}
 
 \section{Velden}
-\subsection*{3.1 Karakteristiek en priemdeelveld}
+\subsection*{3.1 Karakteristiek en priemdeelveld}%6
 \begin{bw}
-\Zelf{Inleiding: in $\F_4$ moet $\alpha^2=\alpha+1$}{100}
 \Zelf{3.1.3--3.1.4 Orde en karakteristiek}{101--102}
 \Truc{3.1.5 Geen nuldelers: alle $x\neq0$ dezelfde additieve orde, char $0$ of priem}{102}{$a(nx)=(na)x=0$. Voor priem: $(ra)(sa)=(rs)a^2=0$.}
-\Truc{3.1.7 $(a+b)^p=a^p+b^p$}{103}{$p\mid\binom pi$ voor $0<i<p$.}
 \Zelf{3.1.8 Frobenius; niet surjectief op $\Z_p[X]$}{103}
 \Zelf{3.1.12--3.1.13 Veldmorfismen zijn injectief; deelveldcriterium}{104}
 \Zelf{3.1.16--3.1.17 Priemdeelring}{105}
 \Zelf{3.1.19 Priemdeelveld is $\Z_p$ of $\Q$ (ook alternatief bewijs)}{106--107}
-\Zelf{oef.: oneindig veld met char $p$ ($\F_p(X)$); $\mathrm{char}(K)=\mathrm{char}(L)$}{106}
 \end{bw}
 
-\subsection*{3.2 Velduitbreidingen}
+\subsection*{3.2 Velduitbreidingen} %7
 \begin{bw}
-\Zelf{oef.: eigenschappen van $\Q(\sqrt2)$}{108}
 \Zelf{3.2.4 $|F|=p^n$ (vectorruimte over priemveld)}{109}
 \Truc{3.2.5 Kronecker: elke $f$ heeft een wortel in een uitbreiding}{109}{Neem irreducibele factor $p$; in $K[X]/(p)$ is $\bar X$ een wortel.}
-\Zelf{Voorbeeld: $2X-1$ heeft in geen ring $\supset\Z_4$ een wortel}{109--110}
 \Truc{3.2.7 Productformule}{110}{De $u_iv_j$ vormen een basis; groepeer $\sum_i(\sum_j a_{ij}v_j)u_i$.}
-\Truc{$e$ is irrationaal}{111}{Stel $e=m/n$; $n!(e-\sum_{k\le n}1/k!)$ is geheel, maar ligt in $(0,1/n)$.}
-\Truc{oef.: $\pi+e$ of $\pi e$ is irrationaal}{111}{Anders is $\pi$ wortel van $X^2-(\pi+e)X+\pi e\in\Q[X]$.}
 \Zelf{3.2.11, 3.2.13 $F(u)$; minimale veelterm uniek}{112}
 \Zelf{3.2.15--3.2.16 $f$ minimaal $\iff$ irreducibel (met $f(u)=0$)}{113}
-\Zelf{Minimale veeltermen van $\omega$ en $\sqrt[n]{p}$}{113}
 \Leer{3.2.18 Structuurstelling enkelvoudige uitbreidingen}{113--114}{Bekijk $\varphi:F[X]\to F(u): g\mapsto g(u)$.
 Transcendent: $\varphi$ injectief, breid uit tot $F(X)$; het beeld is een veld, dus alles.
 Algebra\"isch: $\Ker\varphi=(f)$, maximaal, dus beeld is een veld $=F(u)\cong F[X]/(f)$. Basis $1,\dots,u^{d-1}$: voortbrengend door delen, onafhankelijk door minimaliteit.}
 \Zelf{3.2.19 Algebra\"isch $\iff[F(u):F]$ eindig}{115}
-\Zelf{oef.: $\Q(\sqrt2)\cong\Q(i)$ als vectorruimte, niet als veld; $\F_9$ (andere wortel is $-1-\beta$)}{115}
 \end{bw}
 
 \subsection*{3.3 Algebra\"ische uitbreidingen, ontbindingsvelden, cyclotomie}
@@ -352,7 +291,6 @@ $q^n-1=q-1+\sum\frac{q^n-1}{q^{n_a}-1}$. (4) $\Phi_n(q)$ deelt linkerlid en elke
 
 \section*{Leerlijst (alle L)}
 \begin{enumerate}[itemsep=0pt]
-\item Groepen van orde 6 (1.1.33)
 \item $S_n$ niet oplosbaar (1.6.11)
 \item HID $\Rightarrow$ UFD (2.4.18)
 \item $\ast$ Som van twee kwadraten
