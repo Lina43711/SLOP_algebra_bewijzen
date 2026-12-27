@@ -1,0 +1,369 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb,xcolor,enumitem}
+% Babel bewust weggelaten; eventueel zelf toevoegen: \usepackage[dutch]{babel}
+\setlength{\parindent}{0pt}
+\newcommand{\lbl}[2]{\colorbox{#1}{\makebox[1.1em]{\bfseries\small #2}}}
+\newcommand{\Zelf}[2]{\item[\lbl{black!12}{Z}] #1 \hfill{\footnotesize p.\,#2}}
+\newcommand{\Truc}[3]{\item[\lbl{orange!45}{T}] \textbf{#1} \hfill{\footnotesize p.\,#2}\par #3}
+\newcommand{\Leer}[3]{\item[\lbl{red!40}{L}] \textbf{#1} \hfill{\footnotesize p.\,#2}\par #3}
+\newenvironment{bw}{\begin{itemize}[leftmargin=2.4em,labelsep=0.6em,itemsep=2pt,parsep=1pt]}{\end{itemize}}
+\newcommand{\zonder}[1]{\par\smallskip{\footnotesize\itshape Zonder bewijs in de cursus: #1}\par}
+\newcommand{\Z}{\mathbb{Z}}\newcommand{\Q}{\mathbb{Q}}\newcommand{\R}{\mathbb{R}}\newcommand{\C}{\mathbb{C}}\newcommand{\F}{\mathbb{F}}
+\newcommand{\Ker}{\operatorname{Ker}}\newcommand{\nd}{\trianglelefteq}
+
+\title{Algebra I (W.\,Veys): overzicht van alle bewijzen}
+\author{}\date{}
+\begin{document}
+\maketitle
+\lbl{black!12}{Z} \textbf{zelf te vinden}: volgt uit definities, standaardtechniek of rekenwerk. Niet leren.\par
+\lbl{orange!45}{T} \textbf{truc onthouden}: \'e\'en idee; de rest vul je zelf aan.\par
+\lbl{red!40}{L} \textbf{leren}: meerdere niet-evidente stappen; ken de structuur.\par\smallskip
+Paginanummers zijn die van de cursus (onderaan de pagina). ``oef.'' = in de cursus als oefening gelaten; de schets is dan van mij. Onderdelen met $\ast$ zijn in de cursus als aanvulling/toepassing gemarkeerd.
+
+\section{Groepen}
+\subsection*{1.1 Herhaling en aanvullingen}
+\begin{bw}
+\Zelf{Vraag: $e_H=e_G$ voor een deelgroep $H$}{4}
+\Zelf{1.1.6 Deelgroepcriterium}{4}
+\Truc{oef.: associatief + rechtsneutraal $e$ + rechtsinversen $\Rightarrow$ groep}{4}{Neem $xy=e$ en $yz=e$. Dan $yx=yxe=yx\,yz=y(xy)z=yz=e$. Daarna $ex=(xy)x=x(yx)=x$.}
+\Zelf{1.1.11 Basiseigenschappen morfismen (kern, beeld, injectiviteit, inverse)}{6}
+\Zelf{1.1.12 Beeld en invers beeld van deelgroepen (oef.)}{6}
+\Zelf{1.1.13 Isomorfisme $\iff$ tweezijdige inverse morfisme (oef.)}{6}
+\Zelf{1.1.17 $x^s=e\iff n\mid s$}{7}
+\Zelf{1.1.20 Cyclische groepen zijn $\cong\Z$ of $\Z_n$}{8}
+\Truc{1.1.21 Orde van $a^k$ is $n/\mathrm{ggd}(k,n)$}{8}{B\'ezout: $d=\alpha k+\beta n$, dus $a^{kr}=e\Rightarrow a^{dr}=e\Rightarrow n\mid dr$.}
+\Zelf{1.1.22 Deelgroep van cyclische groep is cyclisch (delingsalgoritme op kleinste exponent; oef.)}{8}
+\Truc{1.1.23 Precies \'e\'en deelgroep van orde $m\mid n$}{8}{Neem $H$ van orde $m$, $H=\langle a^k\rangle$. Orde $m=n/\mathrm{ggd}(k,n)$ geeft $\frac nm=\mathrm{ggd}(k,n)\mid k$, dus $H\subset\langle a^{n/m}\rangle$; zelfde orde.}
+\Zelf{1.1.26--1.1.27 Nevenklassen, partitie}{9--10}
+\Zelf{1.1.28 Lagrange ($H\to xH$ is een bijectie)}{10}
+\Zelf{Opm.: $gH\mapsto Hg^{-1}$ is een bijectie}{10}
+\Zelf{1.1.29--1.1.30 Orde deelt $|G|$; priemorde $\Rightarrow$ cyclisch}{10}
+\Zelf{1.1.32 Voorbeelden directe som (Chinese reststelling)}{11}
+\Zelf{1.1.33(i) Groepen van orde 4 (oef.)}{11}
+\Leer{1.1.33(ii) Groepen van orde 6 zijn $\Z_6$ of $S_3$ (oef.)}{11}{Stel niet cyclisch: ordes $\in\{1,2,3\}$.
+(1) Niet alles orde 2, anders abels en $\{e,a,b,ab\}$ van orde $4\nmid 6$.
+(2) $a$ van orde 3, $b\notin\langle a\rangle$: $G=\langle a\rangle\cup b\langle a\rangle$, en $b^2\in\langle a\rangle$.
+(3) $b^3=e$ zou $b=(b^2)^2\in\langle a\rangle$ geven, dus $b$ heeft orde 2.
+(4) $ba\in\{ab,a^2b\}$; $ab$ geeft orde 6, dus $ba=a^2b$.}
+\end{bw}
+\zonder{niets wezenlijks.}
+
+\subsection*{1.2 Permutatiegroepen}
+\begin{bw}
+\Zelf{1.2.2--1.2.3 $\mathrm{Aut}(G)$, $GL(V)$, $|S_n|=n!$ (oef.)}{13}
+\Zelf{1.2.4 Cayley ($a\mapsto L_a$) en gevolg 1.2.5}{13--14}
+\Zelf{1.2.8 Disjuncte cykels commuteren (oef.)}{15}
+\Zelf{1.2.11 Disjuncte cykelschrijfwijze (bestaan en uniciteit via banen)}{16--17}
+\Zelf{1.2.13 Ruffini: orde = kgv van de lengtes (disjunct $\Rightarrow$ elke cykel$^k=I$)}{17}
+\Zelf{Aantal transposities in $S_n$}{18}
+\Truc{1.2.15 $S_n$ wordt voortgebracht door transposities}{18}{$(i_1\dots i_r)=(i_1i_r)\cdots(i_1i_3)(i_1i_2)$.}
+\Zelf{$\mathrm{sgn}(\sigma)=\prod_{i<j}\frac{i-j}{\sigma(i)-\sigma(j)}$}{19}
+\Truc{1.2.18 $\mathrm{sgn}(\tau\sigma)=-\mathrm{sgn}(\sigma)$}{20}{Een verwisseling van \emph{buren} in de beeldrij wijzigt het aantal inversies met $\pm1$. Een algemene transpositie is $2(j-i)-1$ (oneven) burenwissels.}
+\Zelf{1.2.20--1.2.21 Teken via transposities en cykeltype; $\mathrm{sgn}(\sigma^{-1})$}{21}
+\Zelf{1.2.22, 1.2.24 $A_n$ deelgroep, sgn morfisme}{21}
+\Zelf{$|A_n|=n!/2$ (bijectie $\sigma\mapsto\tau\sigma$)}{21}
+\Zelf{$A_4$ heeft geen deelgroep van orde 6, ``artisanaal'' (gebruik het bewijs van 1.4.14)}{21}
+\Truc{$\ast$ Schuifpuzzel: 14 en 15 omwisselen kan niet}{22}{Elke zet is een transpositie met het lege vak. Leeg vak terug op zijn plaats $\Rightarrow$ even aantal zetten (schaakbordkleur), maar $(14\,15)$ is oneven.}
+\end{bw}
+
+\subsection*{1.3 Conjugatie en klassenvergelijking}
+\begin{bw}
+\Zelf{1.3.2 $\sigma_a$ automorfisme, $a\mapsto\sigma_a$ morfisme (oef.)}{23}
+\Zelf{Geconjugeerden hebben dezelfde orde}{24}
+\Zelf{1.3.6 Conjugatieklassen vormen een partitie (oef.)}{24}
+\Truc{1.3.7 Geconjugeerd in $S_n$ $\iff$ zelfde cykeltype}{25}{$\alpha(i_1\dots i_r)\alpha^{-1}=(\alpha(i_1)\dots\alpha(i_r))$. Omgekeerd: lees $\alpha$ af door de cykels onder elkaar te schrijven.}
+\Zelf{1.3.9 $C_G(x)$, $Z(G)$ deelgroepen}{26}
+\Zelf{$Z(D_n)$ voor even/oneven $n$; wanneer is $\mathrm{Cl}(x)$ een deelgroep?}{26}
+\Truc{1.3.10 $|G|=|C_G(x)|\cdot|\mathrm{Cl}(x)|$}{26--27}{Bijectie $G/C_G(x)\to\mathrm{Cl}(x): aC_G(x)\mapsto axa^{-1}$ (check goed gedefinieerd), dan Lagrange.}
+\Zelf{1.3.11--1.3.12 Klassenvergelijking}{27}
+\Truc{1.3.14 Een $p$-groep heeft niet-triviaal centrum}{27--28}{Klassenvergelijking mod $p$: alle niet-centrale klassen hebben grootte deelbaar door $p$.}
+\Truc{1.3.15 $|P|=p^2\Rightarrow P$ abels}{28}{Stel $|Z|=p$, neem $a\notin Z$: $C(a)\supsetneq Z$, dus $C(a)=P$, dus $a\in Z$. (Of: $P/Z$ cyclisch + 1.4.15.)}
+\Zelf{Groepen van orde 9 zijn $\Z_9$ of $\Z_3\oplus\Z_3$ (oef.; abels wegens 1.3.15)}{28}
+\Zelf{$\ast$ 1.3.19 Baan-stabilisator (kopie van 1.3.10)}{30}
+\end{bw}
+
+\subsection*{1.4 Normaaldelers en quoti\"entgroepen}
+\begin{bw}
+\Zelf{1.4.1--1.4.2 Quoti\"ent bij abelse groepen, $\Z/n\Z\cong\Z_n$}{31}
+\Zelf{1.4.6 $G/N$ is een groep (goed gedefinieerd via $gN=Ng$)}{33}
+\Zelf{Omgekeerde: bewerking goed gedefinieerd $\Rightarrow N\nd G$ (bereken $(gN)(nN)(g^{-1}N)$)}{34}
+\Zelf{1.4.9 Criteria voor normaaldelers (voor (2): pas toe op $g^{-1}$)}{34--35}
+\Zelf{1.4.10 Centrum, index 2, unieke deelgroep van een orde}{35}
+\Zelf{1.4.11, 1.4.13 Kern is normaal; beelden en inverse beelden (oef.)}{35--36}
+\Truc{1.4.14 $A_4$ heeft geen deelgroep van orde 6}{36}{Index 2 $\Rightarrow$ normaal $\Rightarrow \sigma^2\in H$ voor alle $\sigma$; maar er zijn 9 kwadraten.}
+\Truc{1.4.15 $G/Z(G)$ cyclisch $\Rightarrow G$ abels}{36--37}{Schrijf $a=g^ix$, $b=g^jy$ met $x,y\in Z(G)$.}
+\Zelf{1.4.16 $|G|=pq$ niet abels $\Rightarrow Z(G)=1$}{37}
+\end{bw}
+
+\subsection*{1.5 Isomorfismestellingen en voortbrengers}
+\begin{bw}
+\Zelf{1.5.1, 1.5.3, 1.5.4 Eerste isomorfismestelling, $G/Z(G)\cong\mathrm{Inn}(G)$}{38--39}
+\Zelf{1.5.2, 1.5.5 Voorbeelden ($\mathrm{Inn}(D_6)\cong S_3$)}{38--39}
+\Zelf{1.5.6 Factorisatiestelling}{39--40}
+\Zelf{1.5.9 Beschrijving van $\mathrm{grp}\{X\}$}{40}
+\Truc{oef.: $(\Q,+)$ niet eindig voortgebracht; $\neq\mathrm{grp}\{1/p\}$}{41}{Eindig veel voortbrengers zitten in $\frac1N\Z$. De $1/p$ geven enkel kwadraatvrije noemers ($1/4$ ontbreekt).}
+\Truc{1.5.11 Voortbrengers van $S_n$}{41}{(a) $(ij)=(1i)(1j)(1i)$. (b) $(1\,i{+}1)=(1i)(i\,i{+}1)(1i)$, inductie. (c) $(k{+}1\,k{+}2)=c^k(12)c^{-k}$ met $c=(12\dots n)$.}
+\Truc{1.5.12 $A_n$ wordt voortgebracht door 3-cykels}{41}{$(ab)(ac)=(acb)$ en $(ab)(cd)=(ab)(ac)\,(ac)(cd)$.}
+\Truc{1.5.15 $AB$ deelgroep $\iff AB=BA$}{42}{$AB=(AB)^{-1}=B^{-1}A^{-1}=BA$; omgekeerd $ABAB=AABB=AB$.}
+\Zelf{1.5.16 $A$ of $B$ normaal $\Rightarrow AB=BA$}{43}
+\Truc{1.5.17 $|HK|=|H||K|/|H\cap K|$ (oef.)}{43}{De vezel van $(h,k)\mapsto hk$ is $\{(hd,d^{-1}k)\mid d\in H\cap K\}$.}
+\Zelf{1.5.18 Tweede isomorfismestelling ($H\to HN/N$)}{43}
+\Zelf{1.5.19--1.5.20 Toepassingen ($nm=\mathrm{kgv}\cdot\mathrm{ggd}$)}{44}
+\Zelf{1.5.21--1.5.22 Derde isomorfismestelling en correspondentie}{45--46}
+\end{bw}
+
+\subsection*{1.6 Enkelvoudige en oplosbare groepen}
+\begin{bw}
+\Zelf{``Waarom'': $G/G_1$ enkelvoudig als $G_1$ maximaal normaal (1.5.22)}{47}
+\Zelf{1.6.2 Enkelvoudige eindige abelse groepen zijn $\Z_p$}{47}
+\Truc{oef.: eindige $G$ oplosbaar $\iff$ alle compositiefactoren abels}{49}{$\Leftarrow$ triviaal. $\Rightarrow$: deelgroepen en quoti\"enten van oplosbare groepen zijn oplosbaar; enkelvoudig + oplosbaar geeft $G'\neq G$, dus $G'=1$.}
+\Zelf{oef.: $S_3,S_4$ oplosbaar ($S_4\supset A_4\supset V_4\supset 1$)}{49}
+\Truc{oef.: eindig oplosbaar $\Rightarrow$ keten met cyclische quoti\"enten (waar)}{49}{Verfijn elk abels quoti\"ent met de correspondentiestelling.}
+\Truc{oef.: Feit--Thompson $\iff$ enkelvoudige oneven groepen zijn cyclisch}{49}{$\Leftarrow$: inductie op $|G|$ via $N$ en $G/N$; extensie van oplosbaar door oplosbaar is oplosbaar.}
+\Truc{1.6.8 $G'\nd G$ en $G/N$ abels $\iff G'\subset N$}{50}{Normaal: $ghg^{-1}=(ghg^{-1}h^{-1})h$.}
+\Zelf{1.6.9 Universele eigenschap van $G/G'$}{50}
+\Truc{1.6.10 Oplosbaar $\iff G^{(k)}=1$}{50--51}{$\Rightarrow$: inductie $G^{(j)}\subset H_j$, want $H_j/H_{j+1}$ abels geeft $H_j'\subset H_{j+1}$.}
+\Leer{1.6.11 $S_n$ niet oplosbaar voor $n\ge5$}{51}{Bewering: bevat $H$ alle 3-cykels, dan ook $H'$. Neem $d,e$ nieuw: $(abc)=[(abd),(ace)]$. Dus elke $S_n^{(k)}$ bevat alle 3-cykels.}
+\end{bw}
+\zonder{structuurstelling eindige abelse groepen (1.6.3), Jordan--H\"older, $A_n$ enkelvoudig, Feit--Thompson, stelling van Galois.}
+
+\section{Ringen}
+\subsection*{2.1 Basisbegrippen}
+\begin{bw}
+\Zelf{2.1.4 Eenheden vormen een groep; 2.1.8 rekenregels; $0=1\Rightarrow$ nulring (oef.)}{58--59}
+\Truc{oef.: met 1 en beide distributiviteiten is $+$ automatisch commutatief}{59}{Werk $(1+1)(a+b)$ op twee manieren uit en schrap.}
+\Zelf{2.1.10 Schrappen in een domein}{60}
+\Truc{2.1.11 Eindig domein is een veld (gevolg 2.1.12)}{60}{$a^i=a^j$ met $i>j$, dus $a^{i-j}=1$. (Of: $x\mapsto ax$ injectief dus surjectief.)}
+\Zelf{2.1.13 Quaternionen vormen een lichaam (inverse $\bar q/(q\bar q)$)}{61}
+\Zelf{2.1.16, 2.1.20, 2.1.21, 2.1.24 Deelringcriterium en morfismen (oef.)}{62--64}
+\Zelf{2.1.23 $f(R)=0$ of $f(1)=1$ (schrap in $f(1)=f(1)^2$)}{64}
+\Zelf{Precies \'e\'en morfisme $\Z\to R$ met $f(1)=1$}{64}
+\Truc{$3+4k$ is geen som van twee kwadraten}{64}{Reduceer mod 4: kwadraten zijn 0 of 1.}
+\Zelf{Deelbaarheid door 9 en 11}{64}
+\Zelf{2.1.25 Breukenveld: constructie, goed gedefinieerd, inbedding (lang maar routine)}{65}
+\Zelf{Uniciteit en universele eigenschap breukenveld ($f'(a/b)=f(a)f(b)^{-1}$)}{66}
+\Zelf{2.1.27 Voorbeelden; breukenveld van $\Z[i]$ is $\Q(i)$}{66}
+\end{bw}
+
+\subsection*{2.2 Idealen en quoti\"entringen}
+\begin{bw}
+\Zelf{2.2.5 Idealencriterium; $1\in I\iff I=R$}{69}
+\Zelf{oef.: idealen van een lichaam en van $\Z$; $(2,X)$ in $\Z[X]$}{69--70}
+\Zelf{2.2.7--2.2.10, 2.2.12 Kern, beelden, $R/I$}{70--71}
+\Zelf{$\R[X]/(X)\cong\R$; ideaal in $M_2(\Z)$, quoti\"ent heeft 16 elementen}{72}
+\Truc{2.2.14 $\Z[i]/(2-i)\cong\Z_5$}{72--73}{Morfisme $a+bi\mapsto a+2b \bmod 5$. Kern: $a+bi=(a+2b)+b(i-2)$ en $5=(2-i)(2+i)$.}
+\Zelf{2.2.15--2.2.16 Factorisatie- en eerste isomorfismestelling}{72--73}
+\Zelf{2.2.17 Tweede isomorfismestelling: $S/(S\cap I)\cong(S+I)/I$ (oef.)}{73}
+\Zelf{2.2.18 Derde isomorfismestelling}{73}
+\Truc{2.2.21 $(X^2+1)$ maximaal in $\R[X]$}{74--75}{Rest $r=aX+b\in J$; $a^2+b^2=a^2(X^2+1)-(aX-b)(aX+b)\in J$. (Sneller: 2.4.10.)}
+\Truc{2.2.22 Maximaal $\Rightarrow$ priem}{75}{$x\notin J$: $J+(x)=R$, dus $1=j+rx$, dus $y=jy+rxy\in J$.}
+\Zelf{2.2.23 $R/I$ domein $\iff$ priem; veld $\iff$ maximaal (deels oef.)}{75}
+\Zelf{$12\Z$ in $6\Z$; $(X)$ priem, niet maximaal in $\Z[X]$; maximale idealen van $\Z$}{74--75}
+\Truc{$\ast$ 2.2.24 Elk echt ideaal zit in een maximaal ideaal}{76--77}{Zorn op echte idealen $\supset I$: de unie van een keten is een ideaal en bevat 1 niet.}
+\end{bw}
+
+\subsection*{2.3 Veeltermenringen}
+\begin{bw}
+\Zelf{2.3.2--2.3.3, 2.3.6--2.3.7 $R[X]$, graden, domein}{78--80}
+\Zelf{$R[X]^\times=R^\times$ in een domein; $(1+2X)^2=1$ in $\Z_4[X]$; substitutiemorfisme}{80}
+\Zelf{2.3.10--2.3.11 Delingsalgoritme (inductie: $f-a_nX^{n-m}g$)}{81--82}
+\Zelf{2.3.12--2.3.14 Reststelling, aantal nulpunten}{82--83}
+\Zelf{$X^2+1$ heeft oneindig veel nulpunten in $\mathbb H$}{83}
+\Zelf{2.3.20 Graad 2 of 3: reducibel $\iff$ nulpunt (oef.)}{84}
+\Zelf{2.3.22 $R[X_1,\dots,X_n]\cong R[X_1,\dots,X_{n-1}][X_n]$}{85}
+\end{bw}
+\zonder{reductie mod $p$ (2.3.17) en Eisenstein (2.3.18).}
+
+\subsection*{2.4 HID en UFD}
+\begin{bw}
+\Zelf{2.4.2--2.4.4 Geassocieerd, irreducibel (deels oef.)}{86--87}
+\Truc{Opm.: $3\pm3\sqrt{-5}$ hebben geen ggd}{87}{3 en $1+\sqrt{-5}$ zijn gemene delers; een ggd botst met de normen $N(a+b\sqrt{-5})=a^2+5b^2$.}
+\Zelf{2.4.8--2.4.9 $F[X]$ is HID (veelterm van minimale graad + delen)}{88}
+\Zelf{$\R[X]/(X^2+1)\cong\C$}{89}
+\Zelf{2.4.10--2.4.11 In HID: $(p)$ maximaal $\iff p$ irreducibel}{89}
+\Zelf{oef.: $X$ irreducibel, $(X)$ niet maximaal in $R[X,Y]$; $\Z[X]$, $K[X,Y]$ geen HID}{89--90}
+\Zelf{oef.: $\{a/b\mid b \text{ oneven}\}$ is HID (idealen $(2^m)$)}{90}
+\Zelf{2.4.14 B\'ezout (ideaal $(x_1,\dots,x_n)=(d)$)}{90}
+\Zelf{2.4.16 ggd, kgv en $dv\sim ab$ in een UFD}{91}
+\Leer{2.4.18 HID $\Rightarrow$ UFD}{93--94}{\emph{Bestaan:} een element zonder factorisatie geeft een strikt stijgende keten $(x_0)\subsetneq(x_1)\subsetneq\cdots$, in strijd met 2.4.19.
+\emph{Uniciteit:} irreducibel $\Rightarrow$ priem (2.4.20), dus $p_r\mid q_s$, geassocieerd, schrap, inductie.}
+\Truc{2.4.19 Ketens van idealen in een HID stabiliseren}{94}{$\bigcup I_n=(a)$ en $a$ zit al in een $I_k$.}
+\Truc{2.4.20 In HID: $p$ irreducibel, $p\mid ab\Rightarrow p\mid a$ of $p\mid b$}{95}{Als $p\nmid a$: $1=ua+vp$, vermenigvuldig met $b$.}
+\Zelf{2.4.21, 2.4.23 $F[X]$ UFD en gevolgen}{95}
+\Zelf{Eenheden van $\Z[i]$; in UFD: irreducibel $\Rightarrow$ priem (oef.); in domein: priem $\Rightarrow$ irreducibel}{96}
+\Leer{$\ast$ $p\equiv1\pmod 4$ is som van twee kwadraten}{96}{$\Z_p^\times$ cyclisch $\Rightarrow\exists m: m^2\equiv-1$. Dus $p\mid(m+i)(m-i)$ maar geen van beide factoren, dus $p$ niet priem, dus reducibel in $\Z[i]$: $p=\alpha\beta$. Normen: $p^2=N\alpha N\beta$, dus $N\alpha=p$.}
+\Truc{$\ast$ Sicherman-dobbelstenen zijn uniek}{97--98}{Dobbelsteen $=\sum X^{a_i}$. Factoriseer $(X+\dots+X^6)^2$ in $\Z[X]$: factoren $X,X{+}1,X^2{+}X{+}1,X^2{-}X{+}1$. Eis $f(1)=6$ en $f(0)=0$.}
+\end{bw}
+\zonder{$\Z[i]$ is HID (2.4.12), $R$ UFD $\Rightarrow R[X]$ UFD (2.4.22), $\Z[\sqrt{-5}]$ geen UFD, Fermat.}
+
+\section{Velden}
+\subsection*{3.1 Karakteristiek en priemdeelveld}
+\begin{bw}
+\Zelf{Inleiding: in $\F_4$ moet $\alpha^2=\alpha+1$}{100}
+\Zelf{3.1.3--3.1.4 Orde en karakteristiek}{101--102}
+\Truc{3.1.5 Geen nuldelers: alle $x\neq0$ dezelfde additieve orde, char $0$ of priem}{102}{$a(nx)=(na)x=0$. Voor priem: $(ra)(sa)=(rs)a^2=0$.}
+\Truc{3.1.7 $(a+b)^p=a^p+b^p$}{103}{$p\mid\binom pi$ voor $0<i<p$.}
+\Zelf{3.1.8 Frobenius; niet surjectief op $\Z_p[X]$}{103}
+\Zelf{3.1.12--3.1.13 Veldmorfismen zijn injectief; deelveldcriterium}{104}
+\Zelf{3.1.16--3.1.17 Priemdeelring}{105}
+\Zelf{3.1.19 Priemdeelveld is $\Z_p$ of $\Q$ (ook alternatief bewijs)}{106--107}
+\Zelf{oef.: oneindig veld met char $p$ ($\F_p(X)$); $\mathrm{char}(K)=\mathrm{char}(L)$}{106}
+\end{bw}
+
+\subsection*{3.2 Velduitbreidingen}
+\begin{bw}
+\Zelf{oef.: eigenschappen van $\Q(\sqrt2)$}{108}
+\Zelf{3.2.4 $|F|=p^n$ (vectorruimte over priemveld)}{109}
+\Truc{3.2.5 Kronecker: elke $f$ heeft een wortel in een uitbreiding}{109}{Neem irreducibele factor $p$; in $K[X]/(p)$ is $\bar X$ een wortel.}
+\Zelf{Voorbeeld: $2X-1$ heeft in geen ring $\supset\Z_4$ een wortel}{109--110}
+\Truc{3.2.7 Productformule}{110}{De $u_iv_j$ vormen een basis; groepeer $\sum_i(\sum_j a_{ij}v_j)u_i$.}
+\Truc{$e$ is irrationaal}{111}{Stel $e=m/n$; $n!(e-\sum_{k\le n}1/k!)$ is geheel, maar ligt in $(0,1/n)$.}
+\Truc{oef.: $\pi+e$ of $\pi e$ is irrationaal}{111}{Anders is $\pi$ wortel van $X^2-(\pi+e)X+\pi e\in\Q[X]$.}
+\Zelf{3.2.11, 3.2.13 $F(u)$; minimale veelterm uniek}{112}
+\Zelf{3.2.15--3.2.16 $f$ minimaal $\iff$ irreducibel (met $f(u)=0$)}{113}
+\Zelf{Minimale veeltermen van $\omega$ en $\sqrt[n]{p}$}{113}
+\Leer{3.2.18 Structuurstelling enkelvoudige uitbreidingen}{113--114}{Bekijk $\varphi:F[X]\to F(u): g\mapsto g(u)$.
+Transcendent: $\varphi$ injectief, breid uit tot $F(X)$; het beeld is een veld, dus alles.
+Algebra\"isch: $\Ker\varphi=(f)$, maximaal, dus beeld is een veld $=F(u)\cong F[X]/(f)$. Basis $1,\dots,u^{d-1}$: voortbrengend door delen, onafhankelijk door minimaliteit.}
+\Zelf{3.2.19 Algebra\"isch $\iff[F(u):F]$ eindig}{115}
+\Zelf{oef.: $\Q(\sqrt2)\cong\Q(i)$ als vectorruimte, niet als veld; $\F_9$ (andere wortel is $-1-\beta$)}{115}
+\end{bw}
+
+\subsection*{3.3 Algebra\"ische uitbreidingen, ontbindingsvelden, cyclotomie}
+\begin{bw}
+\Zelf{$F(S_1\cup S_2)=F(S_1)(S_2)$}{116}
+\Truc{oef.: $[\Q(\sqrt2,\sqrt3):\Q]=4$ en $[\Q(\sqrt[3]2,\sqrt[4]3):\Q]=12$}{116}{Eerste: $\sqrt3\notin\Q(\sqrt2)$. Tweede: 3 en 4 delen de graad, en graad $\le12$.}
+\Truc{$\ast$ 3.3.3 Geen primitief element in $\F_p(\sqrt[p]X,\sqrt[p]Y)$}{117}{Graad $p^2$, maar $\alpha^p\in F$ voor elke $\alpha$.}
+\Zelf{3.3.5 Eindig $\Rightarrow$ algebra\"isch; $\Q(\{\sqrt[n]2\})$ toont dat het omgekeerde faalt}{117--118}
+\Zelf{3.3.6 $F(u)$ algebra\"isch $\iff u$ algebra\"isch}{118}
+\Truc{3.3.7--3.3.8 Som, product, quoti\"ent van algebra\"ische elementen is algebra\"isch}{118--119}{Alles zit in $F(a,b)$, eindig wegens de productformule.}
+\Zelf{oef.: veelterm voor $\alpha+\beta$: $(x^2-a-b)^2=4ab$}{119}
+\Truc{3.3.9 Transitiviteit van algebra\"isch zijn}{119}{$u$ is al algebra\"isch over $F(a_0,\dots,a_n)$ (co\"effici\"enten), een eindige uitbreiding.}
+\Truc{3.3.12(i) Ontbindingsveld bestaat met graad $\le n!$}{120--121}{Inductie: Kronecker geeft wortel $u$ (graad $\le n$), splits $X-u$ af.}
+\Zelf{$X^3-2$ heeft ontbindingsveld van graad 6; gemeenschappelijk veld voor $f_1,\dots,f_n$}{121}
+\Zelf{oef.: minimale veeltermen van $\omega_n$, $n\le10$ (rekenen)}{122--123}
+\Truc{3.3.17 $X^n-1=\prod_{d\mid n}\Phi_d$}{123}{Groepeer de $n$-de eenheidswortels volgens hun orde.}
+\Truc{3.3.18 $\Phi_n\in\Z[X]$}{124}{Inductie: deel $X^n-1$ door de monische $g=\prod_{d<n}\Phi_d$ in $\Z[X]$; uniciteit in $\C[X]$ geeft quoti\"ent $=\Phi_n$.}
+\Zelf{3.3.20 Gevolgen; 3.3.21 $\Phi_n\mid\frac{X^n-1}{X^d-1}$}{124--125}
+\Zelf{3.3.22 $|\Phi_n(q)|>q-1$ (want $|q-\zeta|>q-1$ voor $\zeta\ne1$)}{125}
+\Leer{$\ast$ 2.1.14 Wedderburn: eindig lichaam is commutatief}{125--126}{(1) $Z=$ centrum, $|Z|=q$, $|R|=q^n$. (2) Centralisator $\cup\{0\}$ is een deellichaam met $q^{n_a}$ elementen. (3) Klassenvergelijking van $R^\times$:
+$q^n-1=q-1+\sum\frac{q^n-1}{q^{n_a}-1}$. (4) $\Phi_n(q)$ deelt linkerlid en elke term, dus deelt $q-1$: strijdig met 3.3.22 als $n\ge2$.\par
+\emph{Let op:} 3.3.21 vereist $n_a\mid n$, en dat vermeldt de cursus niet. Reden: $R$ is een vectorruimte over dat deellichaam, dus $q^n=(q^{n_a})^m$.}
+\Zelf{Afgeleide regels; 3.3.25 meervoudige wortel $\iff f(a)=f'(a)=0$}{126--127}
+\end{bw}
+\zonder{primitief element (3.3.2), uniciteit ontbindingsveld (3.3.12(ii)), construeerbaarheid (3.3.15), $\Phi_n$ irreducibel (3.3.19).}
+
+\subsection*{3.4 Algebra\"isch gesloten velden}
+\begin{bw}
+\Zelf{3.4.1--3.4.2 Equivalente definities}{128}
+\Zelf{oef.: in $\R[X]$ factoren van graad $\le2$ (toegevoegde wortels)}{128}
+\Zelf{3.4.4 $\overline{\Q}$ is algebra\"isch gesloten (transitiviteit)}{129}
+\Leer{$\ast$ 3.4.8 (Artin) $K_1\supset K$ met een wortel van elke $f\in K[X]$}{130}{$R=K[X_f]$, $J=(f(X_f))$ voor irreducibele $f$. $J\ne R$: stel $1=\sum r_if_i(X_{f_i})$, vul wortels in (eindig veel!): $1=0$. Neem maximaal $M\supset J$; $K_1=R/M$.}
+\Truc{$\ast$ 3.4.9 Algebra\"ische sluiting bestaat}{131}{Herhaal 3.4.8 aftelbaar vaak en neem de unie; elke veelterm heeft co\"effici\"enten in een $K_i$.}
+\Truc{oef.: algebra\"isch gesloten velden zijn oneindig}{131}{$\prod_{a\in F}(X-a)+1$ heeft geen wortel.}
+\Zelf{oef.: er bestaat er een strikt boven $\C$ (sluiting van $\C(T)$); sluiting van aftelbaar veld is aftelbaar}{131}
+\end{bw}
+\zonder{hoofdstelling van de algebra (3.4.3), uniciteit algebra\"ische sluiting (3.4.7(ii)).}
+
+\subsection*{3.5 Eindige velden}
+\begin{bw}
+\Zelf{oef.: $(F,+)\cong\Z_p^r$}{132}
+\Leer{3.5.1 Eindige deelgroep $G$ van $F^\times$ is cyclisch (gevolg 3.5.2)}{132--133}{$n=|G|$, $\psi(d)=\#$ elementen van orde $d$. Als $\psi(d)\neq0$: de machten van zo'n $x$ zijn \emph{alle} wortels van $X^d-1$, dus $\psi(d)=\varphi(d)$. Nu $n=\sum\psi(d)\le\sum\varphi(d)=n$, dus overal gelijkheid.}
+\Zelf{oef.: alternatief via structuurstelling ($x^{n_k}=1$ voor alle $x$); generatoren van $\F_4,\F_9$}{133}
+\Truc{3.5.4 $|F|=p^r\Rightarrow X^{p^r}-X=\prod_{a\in F}(X-a)$}{134}{Lagrange op $F^\times$: elke $x$ voldoet aan $x^{p^r}=x$.}
+\Truc{3.5.5 Bestaan en uniciteit van $\F_{p^r}$}{134}{In het ontbindingsveld van $X^{p^r}-X$: afgeleide $=-1$ (geen dubbele wortels) en de wortels vormen een deelveld.}
+\Truc{3.5.6 $X^a-1\mid X^b-1\iff a\mid b$ (analoog voor getallen)}{134--135}{$b=qa+r$: $X^b-1=X^r(X^{qa}-1)+(X^r-1)$.}
+\Zelf{3.5.7 $X^{\ell^a}-X\mid X^{\ell^b}-X\iff a\mid b$ (3.5.6 twee keer)}{135}
+\Leer{3.5.8 Irreducibele veelterm van priemgraad $t$ over $\F_q$}{135--136}{$X^{q^t}-X$ heeft geen dubbele wortels en exact $q$ lineaire factoren, dus een irreducibele factor $f$ met graad $e>1$. In $E=F[X]/(f)$ voldoet elke $\beta=\sum a_i\alpha^i$ aan $\beta^{q^t}=\beta$. Dus $X^{q^e}-X\mid X^{q^t}-X$, dus $e\mid t$, dus $e=t$.}
+\Truc{Alternatief bewijs 3.5.5}{136}{Bestaan: 3.5.8 herhalen over de priemfactoren van $r$. Uniciteit: minimale veelterm $f$ van een generator van $K^\times$ heeft ook een wortel in $K'$ (want $f\mid X^{p^r}-X$).}
+\Truc{3.5.10 $X^{p^r}-X=$ product van alle monische irreducibelen met graad $\mid r$}{137}{Bestaan: minimale veelterm van een generator. Delers: $[\F_p(w):\F_p]=\deg g$, productformule en 3.5.7.}
+\Zelf{3.5.11 $\F_4,\F_8,\F_{16}$: irreducibele veeltermen}{137--138}
+\Truc{3.5.12 $\F_{p^r}$ heeft (uniek) deelveld $\F_{p^k}\iff k\mid r$}{138}{$\Rightarrow$ productformule; $\Leftarrow$ 3.5.7. Uniek: anders heeft $X^{p^k}-X$ te veel wortels.}
+\Zelf{oef.: deelvelden in $\F_9$ en $\F_{16}$}{138}
+\Truc{3.5.13 $\bigcup\F_{p^i}$ is algebra\"ische sluiting van $\F_p$ (slot: oef.)}{138--139}{Co\"effici\"enten in $\F_{p^k}$; een wortel van graad $d$ leeft in $\F_{p^{kd}}$.}
+\end{bw}
+
+\subsection*{3.6--3.7 $\ast$ Toepassingen}
+\begin{bw}
+\Zelf{$(g)$ is een cyclische code (ideaal is gesloten onder $\cdot X$)}{141--142}
+\Truc{$g\mid X^n-1$, $\deg g=k$ $\Rightarrow$ $(n,n-k)$-code}{142}{Basis $g,Xg,\dots,X^{n-k-1}g$.\par\emph{Let op:} de cursus noemt $\F_q[X]/(X^n-1)$ een HID, maar het is geen domein. Wel is elk ideaal hoofdideaal (inverse beeld in $\F_q[X]$).}
+\Zelf{Elliptische krommen: neutraal element $O$, inverse, commutativiteit}{147}
+\end{bw}
+\zonder{associativiteit op elliptische krommen.}
+
+\section{Lineaire algebra}
+\subsection*{4.1--4.2 Herhaling en Cayley--Hamilton}
+\begin{bw}
+\Zelf{Basisverandering; $f_M$ onafhankelijk van de basis; 4.1.3 eigenwaarden}{149--151}
+\Zelf{4.1.8 $n$ verschillende eigenwaarden $\Rightarrow$ diagonaliseerbaar}{153}
+\Zelf{oef.: $g\mapsto g(M)$ is een algebramorfisme}{155}
+\Zelf{4.2.3 Er is $g\neq0$ met $g(A)=0$ (dimensie $n^2$)}{155}
+\Leer{4.2.4 Cayley--Hamilton}{156--157}{$A(v_j)=\sum_i m_{ji}v_i$ ($M$ = getransponeerde matrix). Dus $\Delta\vec v=0$ met $\Delta=(\delta_{ij}A-m_{ij}I)$ over de \emph{commutatieve} ring $K[A]$. Vermenigvuldig met $\mathrm{adj}(\Delta)$: $\det(\Delta)v_i=0$ voor alle $i$, en $\det\Delta=f_A(A)$.}
+\end{bw}
+\zonder{diagonaliseerbaarheidscriterium 4.1.7 (herhaling) en triangularisatie 4.1.9. Voor 4.1.9, mocht het toch gevraagd worden: inductie op $n$, neem eigenvector $v_1$ en ga over naar $V/\langle v_1\rangle$.}
+
+\subsection*{4.3 Minimale veelterm}
+\begin{bw}
+\Zelf{4.3.1--4.3.2 Bestaan en uniciteit van $\varphi_A$}{158}
+\Zelf{4.3.4--4.3.5 Elke eigenwaarde is wortel van $\varphi_A$ ($g(M)v=g(\lambda)v$)}{159}
+\Truc{oef.: $f_A$ en $\varphi_A$ hebben dezelfde irreducibele factoren}{160}{Factor $p$ van $f_A$, wortel $\lambda$ in uitbreiding $E$. Over $E$ is $\varphi_A(\lambda)=0$ (4.3.4 + 4.3.6), en $p$ is de minimale veelterm van $\lambda$.}
+\Truc{4.3.6 $\varphi_M$ verandert niet bij velduitbreiding}{160}{Schrijf $\varphi'_M=\sum f_ib_i$ met $(b_i)$ basis van $K'/K$ en $f_i\in K[X]$; onafhankelijkheid geeft $f_i(M)=0$.}
+\Zelf{oef.: $A$ inverteerbaar $\iff$ constante term van $\varphi_A\ne0$}{161}
+\Leer{4.3.7 Decompositie bij $\varphi_A=\varphi_1\varphi_2$ copriem (gevolg 4.3.8)}{162--163}{B\'ezout: $g\varphi_1+h\varphi_2=1$, evalueer in $A$. Dit geeft $\Ker\varphi_2(A)=\mathrm{Im}\,\varphi_1(A)$ en $V=V_1\oplus V_2$. Minimale veeltermen $\psi_i\mid\varphi_i$ en $(\psi_1\psi_2)(A)=0$, dus $\psi_i=\varphi_i$.}
+\Truc{4.3.10 $\dim\mathrm{Eig}_{\lambda_i}=m_i$}{164}{$f_A=\prod f_{A_i}$, en $A_i$ heeft enkel eigenwaarde $\lambda_i$, dus $f_{A_i}=(X-\lambda_i)^{\dim}$.}
+\Zelf{4.3.11--4.3.12 Diagonaliseerbaar $\iff\varphi_A$ splitst in verschillende lineaire factoren}{165--166}
+\end{bw}
+
+\subsection*{4.4 Nilpotente transformaties en Jordanvorm}
+\begin{bw}
+\Zelf{4.4.2 Nilpotent van index $k\iff\varphi_A=X^k$}{167}
+\Zelf{4.4.3 $v,Av,\dots,A^{k-1}v$ onafhankelijk (pas $A^{k-1},A^{k-2},\dots$ toe)}{168}
+\Zelf{4.4.4 Kernen stijgen strikt (oef.)}{168}
+\Leer{4.4.6 Bestaan van een Jordanbasis voor nilpotente $A$}{170--172}{Werk van boven naar beneden door $\Ker A\subset\dots\subset\Ker A^k$. Neem $w_b$ die $\Ker A^{k-1}$ aanvullen tot $\Ker A^k$. Kernlemma: de $Aw_b$ samen met $\Ker A^{i-2}$ zijn onafhankelijk in $\Ker A^{i-1}$ (pas $A^{i-2}$ toe). Vul aan tot $\Ker A^{i-1}$, herhaal. (Uniciteit wordt niet bewezen.)}
+\Zelf{4.4.8 Matrixvorm; $\dim\Ker A=p$}{173}
+\Zelf{oef.: lokaal nilpotent, niet nilpotent (afleiden op $\Q[X]$)}{176}
+\Truc{4.4.12 Jordanvorm bestaat en is uniek}{177}{$V=\oplus\,\mathrm{Eig}_{\lambda_i}$ (4.3.8), pas 4.4.8 toe op $A-\lambda_i I$, tel $\lambda_iI$ terug op.}
+\Zelf{4.4.13--4.4.14 Zelfde Jordanvorm $\iff$ gelijkvormig (oef.)}{178}
+\Truc{oef.: $A^T$ is gelijkvormig met $A$}{180--181}{Per Jordanblok: keer de volgorde van de basis om.}
+\end{bw}
+
+\subsection*{4.5 Normale transformaties}
+\begin{bw}
+\Zelf{$\langle v,0\rangle=0$; $v=\sum\langle v,e_i\rangle e_i$}{183--184}
+\Truc{4.5.5 Cauchy--Schwarz}{184}{$0\le|v-\lambda w|^2$ met $\lambda=\langle v,w\rangle/\langle w,w\rangle$.}
+\Zelf{Driehoeksongelijkheid; isometrie is injectief}{184--185}
+\Truc{4.5.7 Isometrie $\iff$ normbehoudend}{185}{Ontwikkel $|A(v+w)|^2$ (re\"eel deel) en $|A(v+iw)|^2$ (imaginair deel).}
+\Truc{4.5.8--4.5.9 Bestaan en uniciteit van $A^*$}{185--187}{Riesz: elke $f\in V^*$ is $\langle\cdot,w\rangle$ met $w=\sum\overline{f(e_i)}\,e_i$. Pas toe op $v\mapsto\langle Av,w\rangle$. \par\emph{Let op:} de cursus schrijft $w=\sum f(e_i)e_i$; in het complexe geval hoort daar een toevoeging.}
+\Zelf{4.5.11 Matrix van $A^*$ is $\overline M^{\,T}$}{188}
+\Zelf{oef.: adjuncten van $D$, $f\mapsto fh$, $d/dt$}{189}
+\Zelf{4.5.13--4.5.14 Rekenregels; $(AB)^*=B^*A^*$}{189--190}
+\Zelf{oef.: hermitisch $\Rightarrow$ re\"ele eigenwaarden; eigenschappen van unitaire matrices}{190--191}
+\Zelf{4.5.17(1),(2) $f(A)$ normaal; $|Av|=|A^*v|$}{191}
+\Truc{4.5.17(3),(4) $Av=\lambda v\Rightarrow A^*v=\bar\lambda v$; eigenruimten orthogonaal}{191}{Pas (2) toe op $A-\lambda I$. Voor (4): $\lambda\langle v,w\rangle=\langle v,A^*w\rangle=\mu\langle v,w\rangle$.}
+\Truc{4.5.17(5) $A^kv=0\Rightarrow Av=0$}{192}{$|A^{k-1}v|^2=\langle A^*A^{k-1}v,A^{k-2}v\rangle=0$, want $A^{k-1}v\in\Ker A=\Ker A^*$.}
+\Truc{4.5.18 $\varphi_A$ heeft enkel enkelvoudige factoren}{192}{Als $p_1\ge2$: (5) op $A-\lambda_1I$ verlaagt de exponent, strijdig met minimaliteit.}
+\Leer{4.5.19 Spectraalstelling: normaal $\iff$ orthonormale eigenbasis}{192--193}{$\Leftarrow$: diagonaalmatrices commuteren. $\Rightarrow$: 4.5.18 geeft $V=\oplus E_\lambda$; 4.5.17(4) geeft orthogonaliteit; kies per $E_\lambda$ een orthonormale basis.}
+\Zelf{4.5.20 Unitaire diagonalisatie (oef.)}{193}
+\end{bw}
+\zonder{Gram--Schmidt (herhaling).}
+
+\section*{Leerlijst (alle L)}
+\begin{enumerate}[itemsep=0pt]
+\item Groepen van orde 6 (1.1.33)
+\item $S_n$ niet oplosbaar (1.6.11)
+\item HID $\Rightarrow$ UFD (2.4.18)
+\item $\ast$ Som van twee kwadraten
+\item Structuurstelling enkelvoudige uitbreidingen (3.2.18)
+\item $\ast$ Wedderburn
+\item $\ast$ Artins lemma (3.4.8)
+\item $F^\times$ cyclisch (3.5.1)
+\item Irreducibele veelterm van priemgraad (3.5.8)
+\item Cayley--Hamilton (4.2.4)
+\item Decompositiestelling (4.3.7)
+\item Nilpotente structuurstelling (4.4.6)
+\item Spectraalstelling (4.5.19)
+\end{enumerate}
+\end{document}
